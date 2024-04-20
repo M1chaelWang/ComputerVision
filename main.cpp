@@ -5,70 +5,23 @@
 using namespace std;
 using namespace cv;
 
-void face_recognition(const cv::Mat& frame, vector<Rect>& faces, torch::jit::script::Module& model, int h, int w);
-string emotion_recognition(const cv::Mat& face, torch::jit::script::Module& model);
-vector<float> softmax(const vector<float>& logits);
-
 struct BoxInfo {
     double x, y, w, h, confidence;
 };
 
-// 计算两个框的交并比（Intersection over Union，IoU）
-double calculateIoU(const BoxInfo& box1, const BoxInfo& box2) {
-    double x1 = std::max(box1.x, box2.x);
-    double y1 = std::max(box1.y, box2.y);
-    double x2 = std::min(box1.x + box1.w, box2.x + box2.w);
-    double y2 = std::min(box1.y + box1.h, box2.y + box2.h);
-
-    double intersection = std::max(0.0, x2 - x1) * std::max(0.0, y2 - y1);
-    double area1 = box1.w * box1.h;
-    double area2 = box2.w * box2.h;
-    double union_area = area1 + area2 - intersection;
-
-    if (union_area == 0.0)
-        return 0.0;
-
-    return intersection / union_area;
-}
-
-// 非最大抑制算法
-void nonMaximumSuppression(std::vector<BoxInfo>& boxes, double threshold) {
-    std::vector<BoxInfo> selected_boxes;
-
-    // 根据置信度降序排序
-    std::sort(boxes.begin(), boxes.end(), [](const BoxInfo& a, const BoxInfo& b) {
-        return a.confidence > b.confidence;
-        });
-
-    // 遍历所有框
-    for (const auto& box : boxes) {
-        bool keep = true;
-
-        // 检查是否与已选框有重叠
-        for (const auto& selected_box : selected_boxes) {
-            if (calculateIoU(box, selected_box) > threshold) {
-                keep = false;
-                break;
-            }
-        }
-
-        // 如果没有重叠，则将当前框添加到已选框中
-        if (keep) {
-            selected_boxes.push_back(box);
-        }
-    }
-
-    // 将结果复制回原始框列表
-    boxes = selected_boxes;
-}
+void face_recognition(const cv::Mat& frame, vector<Rect>& faces, torch::jit::script::Module& model, int h, int w);  // 人脸范围识别
+string emotion_recognition(const cv::Mat& face, torch::jit::script::Module& model);                                 // 表情识别
+vector<float> softmax(const vector<float>& logits);                                                                 // softmax转概率
+double calculateIoU(const BoxInfo& box1, const BoxInfo& box2);                                                      // 计算两个框的交并比（Intersection over Union，IoU）
+void nonMaximumSuppression(std::vector<BoxInfo>& boxes, double threshold);                                          // 非最大抑制算法
 
 int main() {
 
     // 检查CUDA环境
     cout << "CUDA: " << torch::cuda::is_available() << endl;
 
-    VideoCapture cap("C:\\Users\\lilio\\Desktop\\1.mp4");
-    // VideoCapture cap(0);
+    // VideoCapture cap("C:\\Users\\lilio\\Desktop\\1.mp4");
+    VideoCapture cap(0);
     if (!cap.isOpened()) {
         cerr << "Error: Failed to open camera." << endl;
         return -1;
@@ -88,7 +41,7 @@ int main() {
     torch::jit::script::Module model_YOLO;
     try {
         model_CNN = torch::jit::load("./model_CNN.pt", torch::kCUDA);
-        model_YOLO = torch::jit::load("./best.torchscript.pt", torch::kCUDA);
+        model_YOLO = torch::jit::load("./model_YOLO.pt", torch::kCUDA);
     }
     catch (const c10::Error& e) {
         cerr << "Error: Failed to load the model\n";
@@ -206,7 +159,7 @@ void face_recognition(const cv::Mat& frame, vector<Rect>& faces, torch::jit::scr
                 {
                     std::vector<BoxInfo> boxes;
                     for (int j = 0; j < output_data.size(1); j++) {
-                        if (output_data[i][j][4] > 0.7)
+                        if (output_data[i][j][4] > 0.5)
                         {
                             double x = (output_data[i][j][0] - output_data[i][j][2] / 2) / 640 * source_w;
                             double y = (output_data[i][j][1] - output_data[i][j][3] / 2) / 640 * source_h;
@@ -307,4 +260,53 @@ string emotion_recognition(const cv::Mat& face, torch::jit::script::Module& mode
     string temp = to_string(maxP);
     result += " " + temp.substr(0, temp.find(".") + 3) + "%"; // 截取两位小数
     return result;
+}
+
+double calculateIoU(const BoxInfo& box1, const BoxInfo& box2)
+{
+    double x1 = std::max(box1.x, box2.x);
+    double y1 = std::max(box1.y, box2.y);
+    double x2 = std::min(box1.x + box1.w, box2.x + box2.w);
+    double y2 = std::min(box1.y + box1.h, box2.y + box2.h);
+
+    double intersection = std::max(0.0, x2 - x1) * std::max(0.0, y2 - y1);
+    double area1 = box1.w * box1.h;
+    double area2 = box2.w * box2.h;
+    double union_area = area1 + area2 - intersection;
+
+    if (union_area == 0.0)
+        return 0.0;
+
+    return intersection / union_area;
+}
+
+void nonMaximumSuppression(std::vector<BoxInfo>& boxes, double threshold)
+{
+    std::vector<BoxInfo> selected_boxes;
+
+    // 根据置信度降序排序
+    std::sort(boxes.begin(), boxes.end(), [](const BoxInfo& a, const BoxInfo& b) {
+        return a.confidence > b.confidence;
+        });
+
+    // 遍历所有框
+    for (const auto& box : boxes) {
+        bool keep = true;
+
+        // 检查是否与已选框有重叠
+        for (const auto& selected_box : selected_boxes) {
+            if (calculateIoU(box, selected_box) > threshold) {
+                keep = false;
+                break;
+            }
+        }
+
+        // 如果没有重叠，则将当前框添加到已选框中
+        if (keep) {
+            selected_boxes.push_back(box);
+        }
+    }
+
+    // 将结果复制回原始框列表
+    boxes = selected_boxes;
 }

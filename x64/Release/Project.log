@@ -3642,27 +3642,27 @@ D:\libtorch121\include\torch\csrc\api\include\torch\optim\lbfgs.h(85,26): warnin
   D:\libtorch121\include\c10\core\SymNodeImpl.h(180,16):
   参见“std::optional<int64_t>”的声明
   
-D:\VisualStudioProject\OpenCV\Project\main.cpp(223,59): warning C4244: “参数”: 从“const double”转换到“_Tp”，可能丢失数据
-D:\VisualStudioProject\OpenCV\Project\main.cpp(223,59): warning C4244:         with
-D:\VisualStudioProject\OpenCV\Project\main.cpp(223,59): warning C4244:         [
-D:\VisualStudioProject\OpenCV\Project\main.cpp(223,59): warning C4244:             _Tp=int
-D:\VisualStudioProject\OpenCV\Project\main.cpp(223,59): warning C4244:         ]
-D:\VisualStudioProject\OpenCV\Project\main.cpp(223,52): warning C4244: “参数”: 从“const double”转换到“_Tp”，可能丢失数据
-D:\VisualStudioProject\OpenCV\Project\main.cpp(223,52): warning C4244:         with
-D:\VisualStudioProject\OpenCV\Project\main.cpp(223,52): warning C4244:         [
-D:\VisualStudioProject\OpenCV\Project\main.cpp(223,52): warning C4244:             _Tp=int
-D:\VisualStudioProject\OpenCV\Project\main.cpp(223,52): warning C4244:         ]
-D:\VisualStudioProject\OpenCV\Project\main.cpp(223,45): warning C4244: “参数”: 从“const double”转换到“_Tp”，可能丢失数据
-D:\VisualStudioProject\OpenCV\Project\main.cpp(223,45): warning C4244:         with
-D:\VisualStudioProject\OpenCV\Project\main.cpp(223,45): warning C4244:         [
-D:\VisualStudioProject\OpenCV\Project\main.cpp(223,45): warning C4244:             _Tp=int
-D:\VisualStudioProject\OpenCV\Project\main.cpp(223,45): warning C4244:         ]
-D:\VisualStudioProject\OpenCV\Project\main.cpp(223,38): warning C4244: “参数”: 从“const double”转换到“_Tp”，可能丢失数据
-D:\VisualStudioProject\OpenCV\Project\main.cpp(223,38): warning C4244:         with
-D:\VisualStudioProject\OpenCV\Project\main.cpp(223,38): warning C4244:         [
-D:\VisualStudioProject\OpenCV\Project\main.cpp(223,38): warning C4244:             _Tp=int
-D:\VisualStudioProject\OpenCV\Project\main.cpp(223,38): warning C4244:         ]
-D:\VisualStudioProject\OpenCV\Project\main.cpp(276,19): warning C4244: “初始化”: 从“__int64”转换到“int”，可能丢失数据
+D:\VisualStudioProject\OpenCV\Project\main.cpp(176,59): warning C4244: “参数”: 从“const double”转换到“_Tp”，可能丢失数据
+D:\VisualStudioProject\OpenCV\Project\main.cpp(176,59): warning C4244:         with
+D:\VisualStudioProject\OpenCV\Project\main.cpp(176,59): warning C4244:         [
+D:\VisualStudioProject\OpenCV\Project\main.cpp(176,59): warning C4244:             _Tp=int
+D:\VisualStudioProject\OpenCV\Project\main.cpp(176,59): warning C4244:         ]
+D:\VisualStudioProject\OpenCV\Project\main.cpp(176,52): warning C4244: “参数”: 从“const double”转换到“_Tp”，可能丢失数据
+D:\VisualStudioProject\OpenCV\Project\main.cpp(176,52): warning C4244:         with
+D:\VisualStudioProject\OpenCV\Project\main.cpp(176,52): warning C4244:         [
+D:\VisualStudioProject\OpenCV\Project\main.cpp(176,52): warning C4244:             _Tp=int
+D:\VisualStudioProject\OpenCV\Project\main.cpp(176,52): warning C4244:         ]
+D:\VisualStudioProject\OpenCV\Project\main.cpp(176,45): warning C4244: “参数”: 从“const double”转换到“_Tp”，可能丢失数据
+D:\VisualStudioProject\OpenCV\Project\main.cpp(176,45): warning C4244:         with
+D:\VisualStudioProject\OpenCV\Project\main.cpp(176,45): warning C4244:         [
+D:\VisualStudioProject\OpenCV\Project\main.cpp(176,45): warning C4244:             _Tp=int
+D:\VisualStudioProject\OpenCV\Project\main.cpp(176,45): warning C4244:         ]
+D:\VisualStudioProject\OpenCV\Project\main.cpp(176,38): warning C4244: “参数”: 从“const double”转换到“_Tp”，可能丢失数据
+D:\VisualStudioProject\OpenCV\Project\main.cpp(176,38): warning C4244:         with
+D:\VisualStudioProject\OpenCV\Project\main.cpp(176,38): warning C4244:         [
+D:\VisualStudioProject\OpenCV\Project\main.cpp(176,38): warning C4244:             _Tp=int
+D:\VisualStudioProject\OpenCV\Project\main.cpp(176,38): warning C4244:         ]
+D:\VisualStudioProject\OpenCV\Project\main.cpp(229,19): warning C4244: “初始化”: 从“__int64”转换到“int”，可能丢失数据
 D:\libtorch121\include\c10\util\SmallVector.h(105,12): warning C4267: “=”: 从“size_t”转换到“Size_T”，可能丢失数据
 D:\libtorch121\include\c10\util\SmallVector.h(105,12): warning C4267:         with
 D:\libtorch121\include\c10\util\SmallVector.h(105,12): warning C4267:         [
@@ -4121,7 +4121,7 @@ C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.3313
           [
               _Ty=int32_t
           ]
-  	D:\VisualStudioProject\OpenCV\Project\main.cpp(311,1):
+  	D:\VisualStudioProject\OpenCV\Project\main.cpp(313,1):
   	查看对正在编译的函数 模板 实例化“std::_Optional_destruct_base<_Ty,true>::_Optional_destruct_base<const unsigned __int64>(std::in_place_t,const unsigned __int64 &&) noexcept”的引用
           with
           [
@@ -4132,6 +4132,6 @@ C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.3313
   正在生成代码
   1 of 1587 functions (<0.1%) were compiled, the rest were copied from previous compilation.
     0 functions were new in current compilation
-    1 functions had inline decision re-evaluated but remain unchanged
+    0 functions had inline decision re-evaluated but remain unchanged
   已完成代码的生成
   Project.vcxproj -> D:\VisualStudioProject\OpenCV\x64\Release\Project.exe
